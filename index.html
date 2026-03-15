@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍀 Bùa May Mắn – Đường Bảo Nhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --deep-gold: #c8922a;
+    --red: #d42b2b;
+    --red-light: #ff6b6b;
+    --cream: #fff8e7;
+    --bg: #1a0a00;
+    --glow: #ffaa00;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── Particle canvas ── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Background radial glow ── */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(197,130,10,0.18) 0%, transparent 70%);
+    z-index: 0;
+    animation: bgPulse 4s ease-in-out infinite;
+  }
+  @keyframes bgPulse {
+    0%,100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+  }
+
+  /* ── Main card ── */
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(460px, 94vw);
+    background: linear-gradient(160deg, #3a0c00 0%, #1e0800 60%, #2d1000 100%);
+    border: 2px solid var(--deep-gold);
+    border-radius: 24px;
+    padding: 40px 32px 36px;
+    box-shadow:
+      0 0 0 1px rgba(245,200,66,0.15),
+      0 0 40px rgba(245,200,66,0.18),
+      0 0 80px rgba(212,43,43,0.1),
+      inset 0 1px 0 rgba(255,220,100,0.15);
+    text-align: center;
+    animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(40px) scale(.95); }
+    to   { opacity:1; transform: none; }
+  }
+
+  /* ── Corner ornaments ── */
+  .corner {
+    position: absolute;
+    width: 48px; height: 48px;
+    opacity: .65;
+    animation: cornerSpin 20s linear infinite;
+    filter: drop-shadow(0 0 6px var(--gold));
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: 10px; left: 10px; }
+  .corner.tr { top: 10px; right: 10px; transform-origin: 50% 50%; animation-direction: reverse; }
+  .corner.bl { bottom: 10px; left: 10px; animation-direction: reverse; }
+  .corner.br { bottom: 10px; right: 10px; }
+  @keyframes cornerSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── Divider ── */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 14px 0;
+    color: var(--deep-gold);
+    font-size: .75rem;
+    letter-spacing: .2em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--deep-gold), transparent);
+  }
+
+  /* ── Chinese seal ── */
+  .seal-wrap {
+    margin: 0 auto 18px;
+    width: 110px; height: 110px;
+    position: relative;
+    cursor: pointer;
+  }
+  .seal {
+    width: 110px; height: 110px;
+    background: var(--red);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 3px #8b0000,
+      0 0 20px rgba(212,43,43,.6),
+      0 0 50px rgba(212,43,43,.3);
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 3rem;
+    color: var(--cream);
+    line-height: 1;
+    text-shadow: 1px 1px 0 rgba(0,0,0,.4);
+    transition: transform .3s, box-shadow .3s;
+    animation: sealFloat 3s ease-in-out infinite;
+    user-select: none;
+  }
+  .seal:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 0 0 3px #8b0000, 0 0 40px rgba(212,43,43,.9), 0 0 80px rgba(212,43,43,.5);
+  }
+  @keyframes sealFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .seal-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(212,43,43,.35);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  .seal-ring2 {
+    inset: -16px;
+    border-radius: 28px;
+    border-color: rgba(212,43,43,.15);
+    animation-delay: .5s;
+  }
+  @keyframes ringPulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50%      { opacity:0; transform: scale(1.12); }
+  }
+
+  /* ── Title ── */
+  .title {
+    font-family: 'Noto Serif Display', serif;
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    color: var(--gold);
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(245,200,66,.5);
+    letter-spacing: .04em;
+    animation: fadeUp .8s .3s both;
+  }
+  .subtitle {
+    font-size: clamp(.78rem, 3vw, .88rem);
+    color: rgba(245,200,66,.6);
+    margin-top: 4px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    animation: fadeUp .8s .45s both;
+  }
+
+  /* ── Name spotlight ── */
+  .name-wrap {
+    margin: 20px 0 16px;
+    animation: fadeUp .8s .55s both;
+  }
+  .name-label {
+    font-size: .72rem;
+    color: rgba(255,255,255,.4);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .name {
+    font-family: 'Noto Serif Display', serif;
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+    font-style: italic;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffe566 20%, #f5a623 60%, #fff0aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(245,180,66,.6));
+    line-height: 1.1;
+  }
+
+  /* ── Blessings grid ── */
+  .blessings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0;
+    animation: fadeUp .8s .65s both;
+  }
+  .blessing {
+    background: rgba(255,200,50,.06);
+    border: 1px solid rgba(245,200,66,.2);
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: .8rem;
+    color: var(--cream);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: background .3s, border-color .3s, transform .25s;
+    cursor: default;
+  }
+  .blessing:hover {
+    background: rgba(255,200,50,.13);
+    border-color: rgba(245,200,66,.5);
+    transform: translateY(-3px);
+  }
+  .blessing .icon { font-size: 1.5rem; }
+  .blessing .text { color: rgba(245,200,66,.85); font-weight: 600; font-size: .78rem; }
+  .blessing .desc { color: rgba(255,255,255,.45); font-size: .68rem; }
+
+  /* ── Mantra ── */
+  .mantra {
+    font-family: 'Noto Serif Display', serif;
+    font-size: clamp(.82rem, 3vw, .95rem);
+    color: rgba(255,220,120,.75);
+    font-style: italic;
+    line-height: 1.7;
+    border-left: 2px solid var(--deep-gold);
+    padding-left: 14px;
+    text-align: left;
+    margin: 16px 0;
+    animation: fadeUp .8s .75s both;
+  }
+
+  /* ── CTA button ── */
+  .btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 36px;
+    background: linear-gradient(135deg, #d42b2b, #8b0000);
+    border: 1.5px solid rgba(255,100,100,.3);
+    border-radius: 50px;
+    color: #ffe8e8;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(212,43,43,.4), 0 4px 15px rgba(0,0,0,.4);
+    transition: transform .25s, box-shadow .25s;
+    animation: fadeUp .8s .85s both;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 35px rgba(212,43,43,.7), 0 8px 20px rgba(0,0,0,.5); }
+  .btn:hover::before { opacity: 1; }
+  .btn:active { transform: scale(.97); }
+
+  /* ── Confetti burst ── */
+  .confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .conf {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    opacity: 0;
+  }
+
+  /* ── Footer note ── */
+  .footer-note {
+    margin-top: 22px;
+    font-size: .68rem;
+    color: rgba(255,255,255,.2);
+    letter-spacing: .06em;
+    animation: fadeUp .8s 1s both;
+  }
+  .footer-note span { color: rgba(255,100,100,.5); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: none; }
+  }
+
+  /* ── Floating stars ── */
+  .stars { position: fixed; inset:0; z-index:1; pointer-events:none; }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: starTwinkle var(--dur, 3s) var(--del, 0s) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes starTwinkle {
+    0%,100% { opacity:0; transform: scale(.5); }
+    50%      { opacity: var(--op,.7); transform: scale(1); }
+  }
+
+  /* ── Lucky counter ── */
+  .luck-bar-wrap {
+    margin: 16px 0 4px;
+    animation: fadeUp .8s .7s both;
+  }
+  .luck-label {
+    font-size: .72rem;
+    color: rgba(245,200,66,.6);
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+    display: flex; justify-content: space-between;
+  }
+  .luck-bar {
+    height: 6px;
+    background: rgba(255,255,255,.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .luck-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #d42b2b, #f5c842, #d42b2b);
+    background-size: 200% 100%;
+    border-radius: 99px;
+    transition: width 2s cubic-bezier(.22,1,.36,1);
+    animation: barShine 2s linear infinite;
+  }
+  @keyframes barShine {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="bg-glow"></div>
+<div class="stars" id="starsContainer"></div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="card">
+  <!-- Corner ornaments -->
+  <div class="corner tl"><svg viewBox="0 0 48 48"><path d="M4 4 L20 4 L4 20 Z" fill="none" stroke="#c8922a" stroke-width="1.5"/><circle cx="4" cy="4" r="2.5" fill="#f5c842"/><circle cx="20" cy="4" r="1.5" fill="#c8922a"/><circle cx="4" cy="20" r="1.5" fill="#c8922a"/></svg></div>
+  <div class="corner tr"><svg viewBox="0 0 48 48"><path d="M44 4 L28 4 L44 20 Z" fill="none" stroke="#c8922a" stroke-width="1.5"/><circle cx="44" cy="4" r="2.5" fill="#f5c842"/><circle cx="28" cy="4" r="1.5" fill="#c8922a"/><circle cx="44" cy="20" r="1.5" fill="#c8922a"/></svg></div>
+  <div class="corner bl"><svg viewBox="0 0 48 48"><path d="M4 44 L20 44 L4 28 Z" fill="none" stroke="#c8922a" stroke-width="1.5"/><circle cx="4" cy="44" r="2.5" fill="#f5c842"/><circle cx="20" cy="44" r="1.5" fill="#c8922a"/><circle cx="4" cy="28" r="1.5" fill="#c8922a"/></svg></div>
+  <div class="corner br"><svg viewBox="0 0 48 48"><path d="M44 44 L28 44 L44 28 Z" fill="none" stroke="#c8922a" stroke-width="1.5"/><circle cx="44" cy="44" r="2.5" fill="#f5c842"/><circle cx="28" cy="44" r="1.5" fill="#c8922a"/><circle cx="44" cy="28" r="1.5" fill="#c8922a"/></svg></div>
+
+  <!-- Seal -->
+  <div class="seal-wrap" id="sealWrap" title="Nhấn để kích hoạt bùa!">
+    <div class="seal-ring seal-ring2"></div>
+    <div class="seal-ring"></div>
+    <div class="seal" id="seal">福</div>
+  </div>
+
+  <div class="divider">✦ BÙA MAY MẮN ✦</div>
+
+  <h1 class="title">Đại Cát Đại Lợi</h1>
+  <p class="subtitle">Phù hộ kỳ thi thành công</p>
+
+  <div class="name-wrap">
+    <div class="name-label">✨ Dành cho ✨</div>
+    <div class="name">Đường Bảo Nhi</div>
+  </div>
+
+  <div class="luck-bar-wrap">
+    <div class="luck-label">
+      <span>✦ Chỉ số may mắn</span>
+      <span id="luckNum">0%</span>
+    </div>
+    <div class="luck-bar"><div class="luck-fill" id="luckFill"></div></div>
+  </div>
+
+  <div class="blessings">
+    <div class="blessing"><span class="icon">🧠</span><span class="text">Trí Tuệ Sáng Suốt</span><span class="desc">Nhớ hết bài thi</span></div>
+    <div class="blessing"><span class="icon">🍀</span><span class="text">May Mắn Tràn Đầy</span><span class="desc">Câu hỏi trúng tủ</span></div>
+    <div class="blessing"><span class="icon">💎</span><span class="text">Điểm Số Cao</span><span class="desc">Toàn điểm 10</span></div>
+    <div class="blessing"><span class="icon">🌸</span><span class="text">Tinh Thần Vững</span><span class="desc">Không run, không lo</span></div>
+  </div>
+
+  <div class="mantra">
+    "Bảo Nhi tay bút <br>
+    Chữ rót thành dòng <br>
+    Thi đâu đỗ đấy <br>
+    Vạn sự hanh thông."
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <button class="btn" id="activateBtn" onclick="activateBua()">
+    🔮 Kích Hoạt Bùa
+  </button>
+
+  <div class="footer-note">
+    Được tạo ra bằng cả tấm lòng <span>❤</span> · Chúc Đường Bảo Nhi thi tốt!
+  </div>
+</div>
+
+<script>
+/* ── Particles ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const symbols = ['福','禄','寿','喜','財','🌸','✦','⬡'];
+for (let i = 0; i < 28; i++) {
+  pts.push({
+    x: Math.random()*1000, y: Math.random()*1000,
+    vx: (Math.random()-.5)*.35, vy: -Math.random()*.4-.15,
+    size: 10 + Math.random()*14,
+    sym: symbols[Math.floor(Math.random()*symbols.length)],
+    alpha: Math.random()*.35 + .05,
+    life: Math.random()*100
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.life++;
+    if (p.y < -30 || p.life > 300) {
+      p.x = Math.random()*W; p.y = H + 20; p.life = 0;
+      p.vx = (Math.random()-.5)*.35; p.vy = -Math.random()*.4-.15;
+    }
+    ctx.save();
+    ctx.globalAlpha = p.alpha * Math.sin(p.life/300*Math.PI);
+    ctx.font = `${p.size}px 'Ma Shan Zheng', serif`;
+    ctx.fillStyle = '#f5c842';
+    ctx.fillText(p.sym, p.x % W, p.y % H);
+    ctx.restore();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ── Stars ── */
+const starsC = document.getElementById('starsContainer');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random()*3+1;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%; top:${Math.random()*100}%;
+    --dur:${2+Math.random()*4}s; --del:${Math.random()*5}s;
+    --op:${Math.random()*.6+.2};
+  `;
+  starsC.appendChild(s);
+}
+
+/* ── Luck bar ── */
+setTimeout(() => {
+  const fill = document.getElementById('luckFill');
+  const num  = document.getElementById('luckNum');
+  fill.style.width = '99%';
+  let v = 0;
+  const iv = setInterval(() => {
+    v = Math.min(99, v+1);
+    num.textContent = v + '%';
+    if (v >= 99) clearInterval(iv);
+  }, 20);
+}, 600);
+
+/* ── Seal click ── */
+const seals = ['福','🌸','✨','禄','喜','💎','寿','🍀'];
+let si = 0;
+document.getElementById('sealWrap').addEventListener('click', () => {
+  si = (si+1) % seals.length;
+  document.getElementById('seal').textContent = seals[si];
+  spawnBurst();
+});
+
+/* ── Burst effect ── */
+function spawnBurst() {
+  const rect = document.getElementById('sealWrap').getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top  + rect.height/2;
+  const colors = ['#f5c842','#ff6b6b','#fff','#ffa94d','#c8922a'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:fixed; width:${4+Math.random()*6}px; height:${4+Math.random()*6}px;
+      border-radius:50%; background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${cx}px; top:${cy}px; pointer-events:none; z-index:200;
+      transform:translate(-50%,-50%);
+    `;
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2;
+    const dist  = 60 + Math.random()*80;
+    el.animate([
+      { opacity:1, transform:`translate(-50%,-50%) translate(0,0) scale(1)` },
+      { opacity:0, transform:`translate(-50%,-50%) translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px) scale(0)` }
+    ], { duration: 600+Math.random()*300, easing:'cubic-bezier(.22,1,.36,1)' }).onfinish = () => el.remove();
+  }
+}
+
+/* ── Activate button ── */
+let activated = false;
+function activateBua() {
+  if (activated) return;
+  activated = true;
+  const btn = document.getElementById('activateBtn');
+  btn.textContent = '✅ Bùa Đã Kích Hoạt!';
+  btn.style.background = 'linear-gradient(135deg, #2e7d32, #1b5e20)';
+  btn.style.boxShadow = '0 0 30px rgba(46,125,50,.6)';
+  launchConfetti();
+  spawnBurst();
+  // Animate seal
+  const seal = document.getElementById('seal');
+  seal.textContent = '🌟';
+  setTimeout(() => seal.textContent = '福', 1500);
+  // Pulse card
+  const card = document.querySelector('.card');
+  card.animate([
+    { boxShadow: '0 0 0 0 rgba(245,200,66,0)' },
+    { boxShadow: '0 0 80px 20px rgba(245,200,66,.4)' },
+    { boxShadow: '0 0 0 0 rgba(245,200,66,0)' }
+  ], { duration: 1000, easing:'ease-out' });
+}
+
+/* ── Confetti ── */
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const cols = ['#f5c842','#d42b2b','#ff6b6b','#fff','#ffa94d','#c8922a','#4caf50'];
+  for (let i = 0; i < 90; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      const size = 6+Math.random()*8;
+      el.style.cssText = `
+        position:absolute;
+        width:${size}px; height:${size}px;
+        background:${cols[Math.floor(Math.random()*cols.length)]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        left:${20+Math.random()*60}%;
+        top:-10px;
+        transform:rotate(${Math.random()*360}deg);
+      `;
+      container.appendChild(el);
+      el.animate([
+        { top:'-10px', opacity:1, transform:`rotate(${Math.random()*360}deg) translateX(0)` },
+        { top:'110vh', opacity:0, transform:`rotate(${Math.random()*720}deg) translateX(${(Math.random()-.5)*200}px)` }
+      ], {
+        duration: 1800 + Math.random()*1200,
+        easing: 'cubic-bezier(.33,0,.67,1)',
+        delay: Math.random()*800
+      }).onfinish = () => el.remove();
+    }, i*12);
+  }
+}
+</script>
+</body>
+</html>
