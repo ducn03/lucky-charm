@@ -527,17 +527,22 @@ let activated = false;
 function activateBua() {
   if (activated) return;
   activated = true;
+  
+  // Lưu trạng thái vào storage
+  localStorage.setItem('bua_activated', 'true');
+
   const btn = document.getElementById('activateBtn');
   btn.textContent = '✅ Bùa Đã Kích Hoạt!';
   btn.style.background = 'linear-gradient(135deg, #2e7d32, #1b5e20)';
   btn.style.boxShadow = '0 0 30px rgba(46,125,50,.6)';
+  
   launchConfetti();
   spawnBurst();
-  // Animate seal
+  
   const seal = document.getElementById('seal');
   seal.textContent = '🌟';
   setTimeout(() => seal.textContent = '福', 1500);
-  // Pulse card
+  
   const card = document.querySelector('.card');
   card.animate([
     { boxShadow: '0 0 0 0 rgba(245,200,66,0)' },
@@ -575,6 +580,23 @@ function launchConfetti() {
     }, i*12);
   }
 }
+
+// Kiểm tra trạng thái khi load trang
+window.addEventListener('DOMContentLoaded', () => {
+  const isActivated = localStorage.getItem('bua_activated');
+  if (isActivated === 'true') {
+    // Kích hoạt ngay lập tức mà không cần chạy hiệu ứng pháo hoa (hoặc có tùy ý)
+    activated = true;
+    const btn = document.getElementById('activateBtn');
+    btn.textContent = '✅ Bùa Đã Kích Hoạt!';
+    btn.style.background = 'linear-gradient(135deg, #2e7d32, #1b5e20)';
+    btn.style.boxShadow = '0 0 30px rgba(46,125,50,.6)';
+    
+    // Đổi icon seal sang trạng thái đã kích hoạt
+    const seal = document.getElementById('seal');
+    seal.textContent = '福'; 
+  }
+});
 </script>
 </body>
 </html>
